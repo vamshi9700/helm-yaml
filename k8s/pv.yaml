@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-21
+  namespace: ns21
+  labels:
+    type: fast-21
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  nfs:
+    path: /srv/nfs/kubedata/pyapp   # Path exported by your NFS server
+    server: 172.31.41.216    
